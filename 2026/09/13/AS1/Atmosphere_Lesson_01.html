@@ -1,0 +1,305 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第1课 · 看懂空气怎样改变画面</title><style>
+:root{--ink:#182c34;--muted:#52676e;--paper:#f3f4ef;--card:#fff;--line:#d8e1db;--green:#256a58;--gold:#b16b29;--dark:#122e36}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.85 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}a{color:var(--green);text-underline-offset:4px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #bd7b34;outline-offset:4px}header{background:radial-gradient(ellipse at 90% 0%,#426b69 0,transparent 55%),linear-gradient(125deg,#102a35,#214a4e);color:#fff;padding:70px max(6vw,24px) 56px}header .inner{max-width:1100px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#c6dfd4}h1{font-size:clamp(42px,6vw,78px);line-height:1.15;letter-spacing:-.05em;margin:20px 0}header p{max-width:730px;color:#dfebe8;font-size:18px}.subtitle{font-size:clamp(19px,2.5vw,28px);letter-spacing:.02em}.metrics{display:flex;flex-wrap:wrap;gap:36px;margin-top:34px}.metrics b{display:block;font-size:30px;line-height:1.3}.metrics span{font-size:13px;color:#c6dcd5}.layout{max-width:1360px;margin:auto;padding:38px 28px 80px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:42px}nav{position:sticky;top:24px;align-self:start;font-size:14px}nav strong{display:block;margin:0 0 12px;color:var(--muted);font-size:12px;letter-spacing:.12em}nav a{display:block;text-decoration:none;padding:7px 10px;border-left:2px solid var(--line)}nav a:hover{background:#e1ebe5;border-color:var(--green)}nav .utility{margin-top:22px}button{font:inherit;padding:9px 16px;border:1px solid var(--line);background:white;border-radius:6px;color:var(--ink);cursor:pointer}main{min-width:0}section{margin-bottom:38px}.panel,.lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;margin-bottom:26px}.lesson{border-top:4px solid var(--green)}.lesson.opt{border-top-color:var(--gold)}h2{font-size:27px;line-height:1.4;margin:7px 0 20px;letter-spacing:-.025em}h3{font-size:19px;margin:25px 0 10px}h4{margin:16px 0 6px}p{margin:10px 0}ul,ol{padding-left:24px}li{margin:7px 0}small,.muted{color:var(--muted)}.kicker{color:var(--green);font-size:12px;font-weight:750;letter-spacing:.15em}.opt .kicker{color:var(--gold)}.lead{font-size:18px}.note{padding:15px 18px;background:#edf4ef;border-left:3px solid var(--green);margin:18px 0;border-radius:0 7px 7px 0}.warn{background:#fbf2e6;border-color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.mini{border:1px solid var(--line);padding:18px;border-radius:10px}.mini h3{margin-top:0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65}th{text-align:left;background:#edf2ee;font-weight:650}td,th{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}code{font-family:Consolas,monospace;font-size:.9em;overflow-wrap:anywhere;background:#edf2ee;padding:2px 5px;border-radius:3px}pre{background:var(--dark);color:#e8f4ef;padding:20px;border-radius:9px;overflow:auto;line-height:1.7;font-size:14px}pre code{background:none;color:inherit;padding:0;overflow-wrap:normal}.agenda{font-size:13px;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:15px 0}.deliver{background:#f4f6f2;padding:15px 18px;border-radius:8px}.deliver b{color:var(--green)}details{border-top:1px dashed var(--line);padding-top:12px;margin-top:20px}summary{cursor:pointer;color:var(--green);font-weight:650}.formula{font:19px/1.9 Consolas,monospace;padding:20px;background:#edf4ef;border-radius:9px;overflow-x:auto}.badge{display:inline-block;border:1px solid #bdd0c6;border-radius:20px;padding:2px 10px;font-size:12px;color:var(--green);margin:4px 5px 4px 0}footer{padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}@media(max-width:900px){.layout{display:block;padding:22px 16px}nav{position:static;margin-bottom:25px;display:flex;flex-wrap:wrap;gap:4px}nav strong{width:100%}nav a{border:1px solid var(--line);border-radius:4px;padding:5px 9px}nav .utility{margin:0}h2{font-size:23px}.panel,.lesson{padding:22px}.grid{grid-template-columns:1fr}}@media print{@page{size:A4;margin:16mm}body{font-size:10pt;background:white;color:#111}header{background:white;color:#111;padding:0 0 18px;border-bottom:2px solid #222}header p,.eyebrow,.metrics span{color:#333}h1{font-size:34pt}.subtitle{font-size:18pt}.layout{display:block;padding:20px 0}nav,button{display:none}.panel,.lesson{border:0;border-radius:0;padding:0;margin:0 0 25px}.lesson{break-before:page}h2,h3,h4{break-after:avoid}tr,.note,.deliver{break-inside:avoid}pre{white-space:pre-wrap;background:#eee;color:#111}a{color:#111}.grid{display:block}details{display:block}.metrics{gap:30px}.table-wrap{overflow:visible}footer{break-before:auto}}
+ main img{display:block;max-width:100%;height:auto;margin:24px auto 8px;border-radius:10px}main>h2{margin-top:52px;padding-top:18px;border-top:2px solid #d8e1db}main>p,main>ul,main>ol{max-width:900px} main{overflow-wrap:anywhere} table{display:block;overflow-x:auto} h2,h3{scroll-margin-top:24px} @media(min-width:901px){nav{max-height:calc(100vh - 48px);overflow-y:auto}}</style></head><body><header><div class="inner"><div class="eyebrow">PROJECT2 / LESSON 01 / 90 MIN</div><h1>看懂空气怎样改变画面</h1><p>先看目标图，理解大气怎样改变光，再把原理对应到UE组件、实验场景和四组对照。</p></div></header><div class="layout"><nav aria-label="本课目录"><strong>第1课 · 阅读顺序</strong><a href="#l1-section-1">1. 先看目标：我们为什么学这一课？</a><a href="#l1-section-2">2. 大气是怎样改变画面的？</a><a href="#l1-l1">3. L1实验场景是怎样搭出来的？</a><a href="#l1-section-6">4. 认识已经搭好的实验场景，学会恢复</a><a href="#l1-section-7">5. 实验一：空气为什么让远景变淡？</a><a href="#l1-section-8">6. 实验二：太阳降低，哪些东西会变？</a><a href="#l1-section-9">7. 实验三：背光面为什么还有亮度？</a><a href="#l1-section-10">8. 实验四：画面变亮，等于灯更亮吗？</a><a href="#l1-section-11">9. 自己完成一次对照</a><a href="#l1-section-12">10. 学会了吗？课后怎样继续？</a><div class="utility"><a href="Teaching/L1/L1_What_It_Solves.html">L1解决什么问题</a><a href="Teaching/L1/Runbook.html">工程操作手册</a><a href="Atmosphere_Course_Outline.html">课程大纲</a></div></nav><main>
+<p>用一个简单场景，分清空气、太阳、天空光和曝光各自带来的变化。90分钟后，你能完成一次有依据的对照：说清改了什么、哪里变了、为什么变，以及怎样恢复。</p>
+<h2 id="l1-section-1">1. 先看目标：我们为什么学这一课？</h2>
+<p><img src="Teaching/L1/Reference/Forest.png" alt="冷色森林目标参考，近处树干深、远处树木浅" /></p>
+<p>图1：观察左侧近处树干、中间树群、远处山坡：距离越远，轮廓与背景的区分越来越弱。地面还有明显雾带。</p>
+<p>先问：<strong>如果树的材质没有变，为什么远处看起来更淡？</strong> 再问：地面的雾带和整个远景变淡，是不是同一个控制项？</p>
+<p><img src="Teaching/L1/Reference/Warm.png" alt="暖色林间建筑与低位太阳参考" /></p>
+<p>图2：观察树梢间的太阳、明亮的天空和较暗的建筑前景。我们希望以后能有依据地做出这样的层次。图片用于风格观察；仅凭成片不能确定作者用了哪些UE组件和参数。</p>
+<p>本课先理解天空、距离层次和照明。森林布景、贴地雾和林间光束会在后续课程里展开。眼前用灰色物体，是为了让材质和植被细节少干扰判断。</p>
+<p><strong>L1解决的问题：调了参数以后，能知道画面为什么变。</strong> <a href="Teaching/L1/L1_What_It_Solves.html">阅读完整导读：L1到底解决什么问题？</a></p>
+<div id="l1-core-principle"></div>
+<h2 id="l1-section-2">2. 大气是怎样改变画面的？</h2>
+<p>先建立一条完整光路：太阳发出光，光穿过空气照到物体；物体反射的光再次穿过空气，最后到达相机。大气渲染研究的就是光在这段传播过程中发生了什么。</p>
+<p><img src="Teaching/L1/Reference/LightPath.svg" alt="太阳、空气、物体与相机之间的光路示意" /></p>
+<p>图3：橙色线表示太阳照向物体，蓝色线表示物体光穿过空气到达相机，绿色虚线表示其他方向的光被空气散射进视线。</p>
+<h3 id="l1-section-3">2.1 相机最终看见两部分光</h3>
+<p>光穿过空气时会同时发生两件事：</p>
+<ol>
+<li><strong>原来的光变少。</strong> 一部分被吸收，一部分被散射到视线之外，合起来称为消光。</li>
+<li><strong>沿途又有光进入视线。</strong> 太阳光和天空光可能在空气中改变方向，散射到相机方向。</li>
+</ol>
+<p>所以可以先记住：</p>
+<blockquote>
+<p>看到的光 = 穿过空气后剩下的物体光 + 沿途散射进来的光</p>
+</blockquote>
+<p>用一个简化公式表示：</p>
+<pre><code class="language-text">消光系数 σt = 散射系数 σs + 吸收系数 σa
+看到的光 = 物体或背景光 × 透过率 T + 沿途散射光
+T = exp(−σt × 距离)
+
+σt = 0.01 m⁻¹，距离100 m：T ≈ 0.368
+同样的介质，距离200 m：T ≈ 0.135
+</code></pre>
+<p>距离增加时，原来的物体光通常保留得更少，沿途空气贡献也会改变，因此远景会出现对比度下降和偏色。透过率只表示原来的光还剩多少，不等于最终像素亮度；不能把UE的Fog Density直接当成公式里的物理消光系数。</p>
+<h3 id="l1-rayleighmie">2.2 Rayleigh、Mie和多次散射分别解释什么</h3>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>用人话理解</th>
+<th>常见画面现象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rayleigh散射</td>
+<td>空气分子对短波长光的散射通常更强</td>
+<td>蓝天、天空渐变；低太阳经过更长路径后出现暖色趋势</td>
+</tr>
+<tr>
+<td>Mie散射</td>
+<td>气溶胶等较大粒子产生更集中、更偏前向的散射</td>
+<td>朦胧、能见度变化、太阳附近亮晕</td>
+</tr>
+<tr>
+<td>吸收</td>
+<td>部分光能量在传播中被介质吸收</td>
+<td>特定波段减少，改变透过光和天空颜色</td>
+</tr>
+<tr>
+<td>多次散射</td>
+<td>光在进入相机前经历不止一次散射</td>
+<td>改变天空整体能量，并为部分背光和阴影区域补充亮度</td>
+</tr>
+</tbody>
+</table>
+<p>L1先用这些概念解释观察结果，不展开相函数、光谱积分和数值求解。需要继续追公式、LUT和源码时，再阅读<a href="UE_32_Atmosphere_Rendering_Principles_and_Practice.md">大气渲染系统：原理与操作实践</a>。</p>
+<h3 id="l1-ue">2.3 原理怎样对应到UE组件</h3>
+<table>
+<thead>
+<tr>
+<th>原理中的角色</th>
+<th>UE组件</th>
+<th>在L1中负责什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>太阳光源</td>
+<td>Directional Light</td>
+<td>提供太阳方向和直射光，影响表面受光与阴影</td>
+</tr>
+<tr>
+<td>行星大气介质</td>
+<td>Sky Atmosphere</td>
+<td>计算天空颜色、散射、吸收和表面空气透视</td>
+</tr>
+<tr>
+<td>天空环境照明</td>
+<td>SkyLight</td>
+<td>将天空环境用于物体照明和反射，使背光面仍有环境贡献</td>
+</tr>
+<tr>
+<td>相机显示</td>
+<td>Post Process</td>
+<td>控制曝光和最终显示亮度；它不等于真实光照强度</td>
+</tr>
+<tr>
+<td>近地雾层</td>
+<td>Exponential Height Fog</td>
+<td>用于贴地雾和体积雾；L1保持关闭，后续课程再加入</td>
+</tr>
+</tbody>
+</table>
+<p>现在可以先用一句话区分它们：<strong>太阳负责发光，大气负责改变传播中的光，SkyLight负责天空环境照明，曝光负责把结果显示出来。</strong> 接下来搭建实验场景时，每放入一个组件，都应该能对应到这条光路中的职责。</p>
+<h2 id="l1-l1">3. L1实验场景是怎样搭出来的？</h2>
+<p>先不要急着按快捷键。打开 <code>L_Atmosphere_Baseline</code> 的 World Outliner，逐层查看实验场景。先理解：<strong>这个场景不是一张神秘的成品地图，而是按“观察物 → 光和空气 → 显示条件 → 对照工具 → 恢复机制”的顺序搭出来的。</strong></p>
+<h3 id="l1-section-4">3.1 先记住搭建顺序</h3>
+<blockquote>
+<p>空地图 → 灰盒观察物 → 远景面板 → 太阳与天空大气 → SkyLight → 固定曝光 → 固定镜头 → 控制与恢复 → 保存基线</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>在场景中添加什么</th>
+<th>L1关键设置</th>
+<th>为什么这样做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>空地图、地面、灰色立方体</td>
+<td>使用简单灰材质，不放复杂植被</td>
+<td>先得到能观察受光、阴影和背光面的物体</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.5、2、8公里的三个面板</td>
+<td>同材质、同法线；随距离放大，使画面大小接近</td>
+<td>专门观察空气透视，排除材质、朝向和透视缩小的干扰</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Directional Light + Sky Atmosphere</td>
+<td>太阳设为Movable，启用Atmosphere Sun Light，Index=0；高度25°、方位30°、100000 lux</td>
+<td>先建立太阳、天空与空气透视的基础关系</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SkyLight</td>
+<td>Movable，开启Real Time Capture</td>
+<td>让天空环境参与背光面和反射照明</td>
+</tr>
+<tr>
+<td>5</td>
+<td>无界Post Process</td>
+<td>手工搭建用 Post Process Volume；Rig 内使用 PostProcessComponent。Min EV100=Max EV100=15；Exposure Compensation=0，并中和Local Exposure</td>
+<td>锁住相机亮度，避免自动曝光替我们“补亮”画面</td>
+</tr>
+<tr>
+<td>6</td>
+<td>四个固定镜头</td>
+<td>0空气透视、1主、2侧、3天空</td>
+<td>前后对照始终看同一位置</td>
+</tr>
+<tr>
+<td>7</td>
+<td>角色、输入和恢复控制</td>
+<td>4回角色；5恢复25°高太阳；6切到8°低太阳；7切SkyLight；8切EV13；9隔离空气透视；R恢复</td>
+<td>把每个实验变成单变量操作，并能回到起点</td>
+</tr>
+<tr>
+<td>8</td>
+<td>保存Baseline</td>
+<td>近地雾、体积雾、云和太阳动画保持关闭</td>
+<td>得到L1所有实验共同使用的干净起点</td>
+</tr>
+</tbody>
+</table>
+<h3 id="l1-project2rig">3.2 Project2为什么使用一个Rig？</h3>
+<p>手工搭建时，可以分别添加 Directional Light、Sky Atmosphere、SkyLight 和 Post Process Volume。Project2 的正式地图则把这些组件集中在 <code>AAtmosphereLabRig</code> 中，由它统一应用参数和恢复基线；<code>AtmosphereLabGameMode</code> 与角色负责运行时按键。</p>
+<p>可以把正式地图理解成下面四层：</p>
+<pre><code class="language-text">L_Atmosphere_Baseline
+├─ 观察物：地面、灰盒、0.5/2/8公里面板
+├─ 大气Rig：太阳、Sky Atmosphere、SkyLight、曝光、雾、云
+├─ 对照工具：四个固定镜头、HUD状态
+└─ 控制层：角色、GameMode、实验按键、R恢复
+</code></pre>
+<p>Rig不是额外的大气原理，它只是把容易漏掉的组件和参数集中管理。个人练习图可以选择“手工组件”或“完整Rig”其中一种，<strong>不要同时放两套太阳、天空、SkyLight或曝光源。</strong></p>
+<h3 id="l1-section-5">3.3 此时应能说出的流程</h3>
+<p>任选 Outliner 中一个对象，判断它属于哪一层、解决什么问题。最后用一句话复述：</p>
+<blockquote>
+<p>先放可比较的物体，再建立太阳和空气，接着锁住天空光与曝光，然后固定镜头，最后加入单变量控制和恢复机制。</p>
+</blockquote>
+<p>完整的构建、启动和排错命令放在<a href="Teaching/L1/Runbook.html">工程操作手册</a>；课堂这里讲的是<strong>场景构成逻辑</strong>，不是让编译等待占用授课时间。</p>
+<h2 id="l1-section-6">4. 认识已经搭好的实验场景，学会恢复</h2>
+<p>课前按<a href="Teaching/L1/Runbook.html">工程操作手册</a>启动项目。课堂从已打开的 Baseline 地图开始，点击 Play，再点击游戏视口。</p>
+<table>
+<thead>
+<tr>
+<th>场景里有什么</th>
+<th>用来做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>近处灰色立方体与地面</td>
+<td>看直射光、阴影和背光面</td>
+</tr>
+<tr>
+<td>0.5、2、8公里的三个面板</td>
+<td>看空气透视；同材质、同法线，尺寸随距离放大，使画面中的大小接近</td>
+</tr>
+<tr>
+<td>4个固定镜头：0空气透视、1主、2侧、3天空</td>
+<td>保持对比位置一致</td>
+</tr>
+<tr>
+<td>4键返回角色；WASD和鼠标</td>
+<td>自由走动观察；不是第5个固定镜头</td>
+</tr>
+<tr>
+<td>R恢复</td>
+<td>回到25°太阳、EV15、天空光开启、空气透视起点0.1公里和主镜头</td>
+</tr>
+</tbody>
+</table>
+<p>先按 <strong>R → 0 → 1 → 4 → R</strong>，确认会切镜头、会恢复。R不会把角色送回出生点。</p>
+<p>每组实验都遵守三件事：<strong>机位相同、只改一个控制项、做完恢复。</strong> 曝光平时固定为EV15，仅曝光实验改变它。近地雾和云在本课保持关闭，SkyAtmosphere仍然产生天空和空气透视。</p>
+<h2 id="l1-section-7">5. 实验一：空气为什么让远景变淡？</h2>
+<p><strong>问题：</strong> 三个面板材质一样，为什么画面里的颜色和对比不同？</p>
+<p><strong>操作：</strong> R → 0，等待画面稳定并截图；按9，等待后截图；最后R → 0，再截图。全程保留HUD，核对状态。</p>
+<p><img src="Teaching/L1/Evidence/AerialOn.png" alt="空气透视开启的远景面板" /></p>
+<p>图4：空气透视开启。左／中／右面板分别位于0.5／2／8公里，观察它们与背景之间的颜色和对比差异。</p>
+<p><img src="Teaching/L1/Evidence/AerialOff.png" alt="空气透视隔离对照" /></p>
+<p>图5：按9后的隔离对照，面板差异明显减少，天空仍然存在。工程把空气透视起点从0.1公里移到10000公里，使本实验面板基本不受它影响；这不是关闭整个大气组件。</p>
+<p><strong>看哪里：</strong> 盯住同一面板的颜色和边缘，再比较三个面板的差别。它们大小近似、法线相同，所以这组对照不会把透视缩小或不同朝向的受光误认成空气影响。</p>
+<p><strong>为什么：</strong> 这正是第2部分的光路结果。面板距离越远，物体光穿过的空气越多，透过率与沿途散射贡献随之改变。按9把表面空气透视起点移到实验距离之外后，三个面板受到的这部分影响明显减少；天空仍由Sky Atmosphere绘制，所以不会一起消失。<a href="#l1-core-principle">回看光路和透过率</a>。</p>
+<p><strong>验证恢复：</strong> R → 0后，面板应重新出现原来的距离层次。<a href="Teaching/L1/Evidence/AerialReset.png">查看恢复截图</a>。此时应能说明：“材质没改，变的是光穿过空气后的结果。”</p>
+<h2 id="l1-section-8">6. 实验二：太阳降低，哪些东西会变？</h2>
+<p><strong>问题：</strong> 太阳强度不改，仅降低高度，画面为什么也会变？</p>
+<p><strong>操作：</strong> R → 1，记录25°状态；按6改到8°；等待后截图；按R恢复。太阳始终为100000 lux，曝光始终为EV15。</p>
+<p><img src="Teaching/L1/Evidence/L1_Step0.png" alt="25度太阳的白盒" /></p>
+<p>图6：25°太阳起点。</p>
+<p><img src="Teaching/L1/Evidence/L1_Step1.png" alt="8度太阳的白盒" /></p>
+<p>图7：仅降低到8°。对照阴影长度、物体受光和天空颜色。</p>
+<p><strong>解释：</strong> 太阳方向改变，表面的入射角和阴影会变；太阳光经过大气的路径也会改变，因此照度设置不变，不代表每个像素不变。低太阳的暖色趋势与大气路径有关，不能全归为“灯光颜色改了”。</p>
+<p><strong>验证恢复：</strong> R后确认25°、EV15，主镜头画面回到原来状态。回看图2：现在能指出太阳方向与明暗层次的关系；其材质、雾和调色还需要另外分析。</p>
+<h2 id="l1-section-9">7. 实验三：背光面为什么还有亮度？</h2>
+<p><strong>问题：</strong> 没有直接朝向太阳的面，为什么仍能看见？</p>
+<p><strong>操作：</strong> R → 1；按7关闭SkyLight，再按R恢复；每次等待天空捕获和画面稳定。机位与EV15保持不变。</p>
+<p><img src="Teaching/L1/Evidence/SkyOn.png" alt="SkyLight开启" /></p>
+<p>图8：SkyLight开。重点看灰盒背光面。</p>
+<p><img src="Teaching/L1/Evidence/SkyOff.png" alt="SkyLight关闭" /></p>
+<p>图9：SkyLight关。同一背光区域变暗，说明天空环境光对它有贡献。关掉SkyLight后仍可能有其他间接光，因此不要求画面全黑。</p>
+<p><strong>验证恢复：</strong> R后背光面亮度恢复。<a href="Teaching/L1/Evidence/SkyRestored.png">查看恢复图</a>。固定EV15下差异偏暗；如果不易分辨，可放大同一区域观察。</p>
+<h2 id="l1-section-10">8. 实验四：画面变亮，等于灯更亮吗？</h2>
+<p><strong>问题：</strong> 不改太阳和SkyLight，能不能让画面变亮？</p>
+<p><strong>操作：</strong> R → 1，以图8的EV15状态为起点；按8改为EV13，再按R恢复。</p>
+<p><img src="Teaching/L1/Evidence/ExposureEV13.png" alt="EV13曝光实验" /></p>
+<p>图10：EV13显示结果，与图8的EV15对比。HUD标记exposure demo。</p>
+<p><strong>解释：</strong> 这次改变的是曝光，不是太阳照度。若相机自动补偿亮度，调灯后可能不容易看出变化，所以前面三个实验都固定曝光。Local Exposure还可能调整局部对比，本课已在基线中中和相关设置。</p>
+<p><strong>验证恢复：</strong> R后检查EV15、SkyLight开启、太阳25°。最后用一句话区分“光照变化”和“显示变化”。</p>
+<h2 id="l1-section-11">9. 自己完成一次对照</h2>
+<p>在已有工程中任选一个实验，独立做一次“原状态 → 改动 → 恢复”。同一机位保存三张图，用下面这张表说明结果。</p>
+<table>
+<thead>
+<tr>
+<th>要记录什么</th>
+<th>示例：太阳实验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>我想确认的问题</td>
+<td>只降低太阳，阴影会怎样？</td>
+</tr>
+<tr>
+<td>保持不变的条件</td>
+<td>主镜头、EV15、100000 lux、同一场景</td>
+</tr>
+<tr>
+<td>唯一改动</td>
+<td>太阳高度25°改到8°</td>
+</tr>
+<tr>
+<td>我看到的变化</td>
+<td>记录实际阴影方向、长度及颜色变化</td>
+</tr>
+<tr>
+<td>我的解释</td>
+<td>方向和光路改变；不是改了物体材质</td>
+</tr>
+<tr>
+<td>恢复是否成功</td>
+<td>R后检查25°、EV15并与第一张比较</td>
+</tr>
+</tbody>
+</table>
+<p>完成后自查：有没有同时改多个参数？有没有换机位？结论是否与截图对应？时域渲染可能有细微波动，恢复不要求逐像素完全相同。</p>
+<h2 id="l1-section-12">10. 学会了吗？课后怎样继续？</h2>
+<p>能回答下面三个问题，就抓住了本课重点：</p>
+<ol>
+<li>同材质的远景为何会变淡？请说出背景光损失和沿途散射两件事。</li>
+<li>怎么判断是太阳、天空光还是曝光造成了变化？请说明怎样安排对照。</li>
+<li>调乱后怎样确认回到了起点？请同时检查参数、机位与画面。</li>
+</ol>
+<p>课后安排45–60分钟：按第3部分的构建顺序完成<a href="#l1-build-exercise">从零复刻练习</a>，交一组单变量对照、参数记录和100m／200m透过率计算。个人练习单独保存，不覆盖课程基线地图。</p>
+<div id="l1-build-exercise"></div>
+
+</main></div></body></html>
